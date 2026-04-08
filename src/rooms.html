@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms | Harley Davidson Hotel</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h1>Harley Davidson Hotel</h1>
+  <div>
+    <a href="../home.html">Home</a>
+    <a href="../src/rooms.html">Rooms</a>
+    <a href="../src/restaurant.html">Restaurant</a>
+    <a href="../src/bikeservices.html">Bike Service</a>
+    <a href="../src/fun.html">Fun</a>
+    <a href="../src/tours.html">Tours</a>
+    <a href="../src/bookingConfirmation.html">Booking</a>
+  </div>
+</nav>
+
+<!-- ROOMS CONTENT -->
+<section>
+  <h2 class="section-title" style="text-align: left">Rooms & Dormitory</h2>
+
+  <ul>
+    <li>Single Bed AC – ₹800 | Non-AC – ₹600</li>
+    <li>Double Bed AC – ₹1500 | Non-AC – ₹1100</li>
+    <li>Dormitory (80 riders) – AC/Non-AC per person</li>
+  </ul>
+
+
+  <h2 class="section-title">Select Your Stay With Us</h2>
+
+<div class="date-box">
+  <div>
+    <label>Check-in</label><br>
+    <input type="date" id="checkin">
+  </div>
+
+  <div>
+    <label>Check-out</label><br>
+    <input type="date" id="checkout">
+  </div>
+</div>
+
+<div class="rooms-container">
+
+  <!-- SINGLE ROOM -->
+  <div class="room-card">
+    <img src="../images/singlebed.jpg">
+    <img src="../images/singlebed2.avif">
+
+    <h3>Single Bed Room</h3>
+    <p>Perfect for solo riders with comfort.</p>
+
+    <div class="price">₹800 / night</div>
+
+    <div class="counter">
+      Rooms:
+      <button onclick="changeValue('singleRooms', -1)">-</button>
+      <span id="singleRooms">0</span>
+      <button onclick="changeValue('singleRooms', 1)">+</button>
+    </div>
+
+    <div class="counter">
+      Guests:
+      <button onclick="changeValue('singleGuests', -1)">-</button>
+      <span id="singleGuests">0</span>
+      <button onclick="changeValue('singleGuests', 1)">+</button>
+    </div>
+  </div>
+
+  <!-- DOUBLE ROOM -->
+  <div class="room-card">
+    <img src="../images/doublebed.avif">
+    <img src="../images/doublebed2.jpeg">
+
+    <h3>Double Bed Room</h3>
+    <p>Ideal for couples and friends.</p>
+
+    <div class="price">₹1500 / night</div>
+
+    <div class="counter">
+      Rooms:
+      <button onclick="changeValue('doubleRooms', -1)">-</button>
+      <span id="doubleRooms">0</span>
+      <button onclick="changeValue('doubleRooms', 1)">+</button>
+    </div>
+
+    <div class="counter">
+      Guests:
+      <button onclick="changeValue('doubleGuests', -1)">-</button>
+      <span id="doubleGuests">0</span>
+      <button onclick="changeValue('doubleGuests', 1)">+</button>
+    </div>
+  </div>
+
+  <!-- DORM -->
+  <div class="room-card">
+    <img src="../images/dormitory.jpg">
+    <img src="../images/dormitory2.jpg">
+
+    <h3>Dormitory</h3>
+    <p>Best for groups (80 riders capacity).</p>
+
+    <div class="price">₹500 / person</div>
+
+    <div class="counter">
+      Rooms:
+      <button onclick="changeValue('dormRooms', -1)">-</button>
+      <span id="dormRooms">0</span>
+      <button onclick="changeValue('dormRooms', 1)">+</button>
+    </div>
+
+    <div class="counter">
+      Guests:
+      <button onclick="changeValue('dormGuests', -1)">-</button>
+      <span id="dormGuests">0</span>
+      <button onclick="changeValue('dormGuests', 1)">+</button>
+    </div>
+  </div>
+
+</div>
+
+
+
+<button class="checkout-btn" onclick="goToCheckout()">Proceed to Checkout</button>
+
+
+<div class="slideshow-container"></div>
+<div class="mySlides fade">
+  <img src="../images/ladakhhotel.jpg" style="width:100%">
+</div>
+<div class="mySlides fade">
+  <img src="../images/doublebed.avif" style="width:100%">
+</div>
+
+<div class="mySlides fade">
+  <img src="../images/singlebed.jpg" style="width:100%">
+</div>
+<div class="mySlides fade">
+  <img src="../images/dormitory.jpg" style="width:100%">
+</div>
+<div class="mySlides fade">
+  <img src="../images/singlebed2.avif" style="width:100%">
+</div>
+
+</div>
+<br>
+
+<div style="text-align:center">
+  <span class="dot"></span> 
+  <span class="dot"></span> 
+  <span class="dot"></span> 
+  <span class="dot"></span> 
+  <span class="dot"></span> 
+</div>
+<br>
+
+  <!-- Back Button -->
+  <button onclick="goHome()">Back</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<br>
+<p>📍 Location: Ladakh | 🏢 Head Office: Mumbai | 📞 +91 9876543210</p>
+<br>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+  flatpickr("#checkin", {});
+  flatpickr("#checkout", {});
+</script>
+<script src="../js/script.js"></script>
+</body>
+</html>
