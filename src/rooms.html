@@ -15,6 +15,7 @@
 
 <!-- NAVBAR -->
 <nav>
+  <img src="../images/logo.jpeg" alt="Hotel Logo" class="nav-logo">
   <h1>Harley Davidson Hotel</h1>
   <div>
     <a href="../home.html">Home</a>
@@ -32,9 +33,11 @@
   <h2 class="section-title" style="text-align: left">Rooms & Dormitory</h2>
 
   <ul>
-    <li>Single Bed AC – ₹800 | Non-AC – ₹600</li>
-    <li>Double Bed AC – ₹1500 | Non-AC – ₹1100</li>
-    <li>Dormitory (80 riders) – AC/Non-AC per person</li>
+    <li>Single Bed AC – ₹1,799 </li>
+    <li>Double Bed AC - Silver – ₹2,499 </li>
+    <li>Double Bed AC - Gold – ₹4,999 </li>
+    <li>Double Bed AC - Platinum – ₹7,999 </li>
+    <li>Dormitory (80 riders) – ₹1,199 per person</li>
   </ul>
 
 
@@ -56,13 +59,28 @@
 
   <!-- SINGLE ROOM -->
   <div class="room-card">
+  
+  <!-- Images -->
+  <div class="room-images">
+  
+  <div class="img-box">
     <img src="../images/singlebed.jpg">
-    <img src="../images/singlebed2.avif">
+  </div>
 
-    <h3>Single Bed Room</h3>
-    <p>Perfect for solo riders with comfort.</p>
+  <div class="img-box">
+    <img src="../images/doublebed.avif">
+  </div>
 
-    <div class="price">₹800 / night</div>
+</div>
+
+  <!-- Content Row -->
+  <div class="room-card-content">
+    
+      <h3>Single Bed Room</h3>
+
+      <p>Perfect for solo riders with comfort.</p>
+    
+    <div class="price">₹1,799 / night</div>
 
     <div class="counter">
       Rooms:
@@ -77,17 +95,30 @@
       <span id="singleGuests">0</span>
       <button onclick="changeValue('singleGuests', 1)">+</button>
     </div>
+
+  </div>
+</div>
+
+  <!-- DOUBLE ROOM - SILVER -->
+  <div class="room-card">
+    <!-- Images -->
+  <div class="room-images">
+  
+  <div class="img-box">
+    <img src="../images/silverroom.jpeg">
   </div>
 
-  <!-- DOUBLE ROOM -->
-  <div class="room-card">
-    <img src="../images/doublebed.avif">
-    <img src="../images/doublebed2.jpeg">
+  <div class="img-box">
+    <img src="../images/silverbath.jpeg">
+  </div>
 
-    <h3>Double Bed Room</h3>
+</div>
+    <div class="room-card-content">
+
+    <h3>Double Bed Room - Silver</h3>
     <p>Ideal for couples and friends.</p>
 
-    <div class="price">₹1500 / night</div>
+    <div class="price">₹2,499 / night</div>
 
     <div class="counter">
       Rooms:
@@ -103,16 +134,102 @@
       <button onclick="changeValue('doubleGuests', 1)">+</button>
     </div>
   </div>
+  </div>
+
+  <!-- DOUBLE ROOM GOLD -->
+<div class="room-card">
+    <!-- Images -->
+  <div class="room-images">
+  
+  <div class="img-box">
+    <img src="../images/goldroom.jpeg">
+  </div>
+
+  <div class="img-box">
+    <img src="../images/goldbath.jpeg">
+  </div>
+</div>
+
+<div class="room-card-content">
+
+  <h3>Double Bed Room - Gold</h3>
+  <p>Premium comfort for a luxurious stay.</p>
+
+  <div class="price">₹4,999 / night</div>
+
+  <div class="counter">
+    Rooms:
+    <button onclick="changeValue('goldRooms', -1)">-</button>
+    <span id="goldRooms">0</span>
+    <button onclick="changeValue('goldRooms', 1)">+</button>
+  </div>
+
+  <div class="counter">
+    Guests:
+    <button onclick="changeValue('goldGuests', -1)">-</button>
+    <span id="goldGuests">0</span>
+    <button onclick="changeValue('goldGuests', 1)">+</button>
+  </div>
+</div>
+</div>
+
+  <!-- DOUBLE ROOM PREMIUM -->
+<div class="room-card">
+    <!-- Images -->
+  <div class="room-images">
+  
+  <div class="img-box">
+    <img src="../images/premiumroom.jpeg">
+  </div>
+
+  <div class="img-box">
+    <img src="../images/premiumbath.jpeg">
+  </div>
+</div>
+
+<div class="room-card-content">
+
+  <h3>Double Bed Room - Premium</h3>
+  <p>Top-tier luxury experience with best amenities.</p>
+
+  <div class="price">₹7,999 / night</div>
+
+  <div class="counter">
+    Rooms:
+    <button onclick="changeValue('premiumRooms', -1)">-</button>
+    <span id="premiumRooms">0</span>
+    <button onclick="changeValue('premiumRooms', 1)">+</button>
+  </div>
+
+  <div class="counter">
+    Guests:
+    <button onclick="changeValue('premiumGuests', -1)">-</button>
+    <span id="premiumGuests">0</span>
+    <button onclick="changeValue('premiumGuests', 1)">+</button>
+  </div>
+</div>
+</div>
+
 
   <!-- DORM -->
   <div class="room-card">
+    <!-- Images -->
+  <div class="room-images">
+  
+  <div class="img-box">
     <img src="../images/dormitory.jpg">
-    <img src="../images/dormitory2.jpg">
+  </div>
+
+  <div class="img-box">
+    <img src="../images/dormitory.avif">
+  </div>
+</div>
+<div class="room-card-content">
 
     <h3>Dormitory</h3>
     <p>Best for groups (80 riders capacity).</p>
 
-    <div class="price">₹500 / person</div>
+    <div class="price">1,199 / person</div>
 
     <div class="counter">
       Rooms:
@@ -128,7 +245,7 @@
       <button onclick="changeValue('dormGuests', 1)">+</button>
     </div>
   </div>
-
+</div>
 </div>
 
 
@@ -138,26 +255,41 @@
 
 <div class="slideshow-container"></div>
 <div class="mySlides fade">
-  <img src="../images/ladakhhotel.jpg" style="width:100%">
+  <img src="../images/silverbath.jpeg" style="width:100%">
 </div>
 <div class="mySlides fade">
   <img src="../images/doublebed.avif" style="width:100%">
 </div>
-
+<div class="mySlides fade">
+  <img src="../images/silverroom.jpeg" style="width:100%">
+</div>
+<div class="mySlides fade">
+  <img src="../images/premiumroom.jpeg" style="width:100%">
+</div>
+<div class="mySlides fade">
+  <img src="../images/goldbath.jpeg" style="width:100%">
+</div>
+<div class="mySlides fade">
+  <img src="../images/goldroom.jpeg" style="width:100%">
+</div>
+<div class="mySlides fade">
+  <img src="../images/premiumbath.jpeg" style="width:100%">
+</div>
+<div class="mySlides fade">
+  <img src="../images/dormitory.avif" style="width:100%">
+</div>
 <div class="mySlides fade">
   <img src="../images/singlebed.jpg" style="width:100%">
-</div>
-<div class="mySlides fade">
-  <img src="../images/dormitory.jpg" style="width:100%">
-</div>
-<div class="mySlides fade">
-  <img src="../images/singlebed2.avif" style="width:100%">
 </div>
 
 </div>
 <br>
 
 <div style="text-align:center">
+  <span class="dot"></span> 
+  <span class="dot"></span> 
+  <span class="dot"></span> 
+  <span class="dot"></span> 
   <span class="dot"></span> 
   <span class="dot"></span> 
   <span class="dot"></span> 

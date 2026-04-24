@@ -1,4 +1,11 @@
-//function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  let page = document.getElementById(id);
+  if (page) {
+    page.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+}
 
 function goHome() {
   window.location.href = "../home.html";
@@ -20,9 +27,13 @@ function populateRoomsFromStorage() {
   let data = JSON.parse(localStorage.getItem('bookingData')) || {};
   if (data.singleRooms !== undefined) document.getElementById('singleRooms').innerText = data.singleRooms;
   if (data.doubleRooms !== undefined) document.getElementById('doubleRooms').innerText = data.doubleRooms;
+  if (data.goldRooms !== undefined) document.getElementById('goldRooms').innerText = data.goldRooms;
+  if (data.premiumRooms !== undefined) document.getElementById('premiumRooms').innerText = data.premiumRooms;
   if (data.dormRooms !== undefined) document.getElementById('dormRooms').innerText = data.dormRooms;
   if (data.singleGuests !== undefined) document.getElementById('singleGuests').innerText = data.singleGuests;
   if (data.doubleGuests !== undefined) document.getElementById('doubleGuests').innerText = data.doubleGuests;
+  if (data.goldGuests !== undefined) document.getElementById('goldGuests').innerText = data.goldGuests;
+  if (data.premiumGuests !== undefined) document.getElementById('premiumGuests').innerText = data.premiumGuests;
   if (data.dormGuests !== undefined) document.getElementById('dormGuests').innerText = data.dormGuests;
   if (data.checkin) document.getElementById('checkin').value = data.checkin;
   if (data.checkout) document.getElementById('checkout').value = data.checkout;
@@ -46,6 +57,10 @@ function changeValue(id, amount) {
     document.getElementById('singleGuests').innerText = newValue;
   } else if (id === 'doubleRooms') {
     document.getElementById('doubleGuests').innerText = newValue * 2;
+  } else if (id === 'goldRooms') {
+    document.getElementById('goldGuests').innerText = newValue * 2;
+  } else if (id === 'premiumRooms') {
+    document.getElementById('premiumGuests').innerText = newValue * 2;
   } else if (id === 'dormRooms') {
     document.getElementById('dormGuests').innerText = newValue;
   }
@@ -57,13 +72,17 @@ function goToCheckout() {
   let singleGuests = parseInt(document.getElementById('singleGuests').innerText) || 0;
   let doubleRooms = parseInt(document.getElementById('doubleRooms').innerText) || 0;
   let doubleGuests = parseInt(document.getElementById('doubleGuests').innerText) || 0;
+  let goldRooms = parseInt(document.getElementById('goldRooms').innerText) || 0;
+  let goldGuests = parseInt(document.getElementById('goldGuests').innerText) || 0;
+  let premiumRooms = parseInt(document.getElementById('premiumRooms').innerText) || 0;
+  let premiumGuests = parseInt(document.getElementById('premiumGuests').innerText) || 0;
   let dormRooms = parseInt(document.getElementById('dormRooms').innerText) || 0;
   let dormGuests = parseInt(document.getElementById('dormGuests').innerText) || 0;
 
   let checkin = document.getElementById('checkin').value;
   let checkout = document.getElementById('checkout').value;
 
-  if (singleRooms === 0 && doubleRooms === 0 && dormRooms === 0) {
+  if (singleRooms === 0 && doubleRooms === 0 && goldRooms === 0 && premiumRooms === 0 && dormRooms === 0) {
     alert('Please select at least one room or dormitory bed!');
     return;
   }
@@ -78,8 +97,8 @@ function goToCheckout() {
     return;
   }
 
-  let totalRooms = singleRooms + doubleRooms + dormRooms;
-  let totalGuests = singleGuests + doubleGuests + dormGuests;
+  let totalRooms = singleRooms + doubleRooms + goldRooms + premiumRooms + dormRooms;
+  let totalGuests = singleGuests + doubleGuests + goldGuests + premiumGuests + dormGuests;
 
   if (totalGuests === 0) {
     alert('Please select at least one guest!');
@@ -91,6 +110,10 @@ function goToCheckout() {
     singleGuests: singleGuests,
     doubleRooms: doubleRooms,
     doubleGuests: doubleGuests,
+    goldRooms: goldRooms,
+    goldGuests: goldGuests,
+    premiumRooms: premiumRooms,
+    premiumGuests: premiumGuests,
     dormRooms: dormRooms,
     dormGuests: dormGuests,
     totalRooms: totalRooms,
@@ -192,9 +215,12 @@ function initFlatpickr() {
   if (checkin) {
     flatpickr('#checkin', {
       dateFormat: 'Y-m-d',
+      minDate: "today",
+      allowInput: false,
       onChange: function(selectedDates) {
         if (!selectedDates[0] || !checkout) return;
         let nextDate = new Date(selectedDates[0].getTime() + 86400000);
+        checkout._flatpickr.set('minDate', nextDate); // checkout can't be before next day
         checkout._flatpickr.setDate(nextDate);
       }
     });
@@ -202,7 +228,8 @@ function initFlatpickr() {
 
   if (checkout) {
     flatpickr('#checkout', {
-      dateFormat: 'Y-m-d'
+      dateFormat: 'Y-m-d',
+      minDate: new Date().fp_incr(1) // minimum = tomorrow
     });
   }
 }
@@ -220,15 +247,17 @@ function renderConfirmationDetails() {
     bookingIDElement.innerText = bookingID ? `Booking ID: ${bookingID}` : 'Booking ID not found';
   }
 
-  if (!data.checkin || !data.checkout || (data.totalRooms === 0 && data.totalGuests === 0 && data.dormGuests === 0 && data.singleGuests === 0 && data.doubleGuests === 0)) {
+  if (!data.checkin || !data.checkout || (data.totalRooms === 0 && data.totalGuests === 0 && data.dormGuests === 0 && data.singleGuests === 0 && data.doubleGuests === 0 && data.goldGuests === 0 && data.premiumGuests === 0)) {
     container.innerHTML = '<p>No booking summary available.</p>';
     return;
   }
 
   let prices = {
-    single: 800,
-    double: 1500,
-    dorm: 500
+    single: 1799,
+    double: 2499,
+    gold: 4999,
+    premium: 7999,
+    dorm: 1199
   };
 
   let checkin = new Date(data.checkin);
@@ -247,13 +276,25 @@ function renderConfirmationDetails() {
     if (quantity <= 0) return;
     let cost = quantity * price * nights;
     total += cost;
+    let imageSrc = '../images/singlebed.jpg';
+    if (title.includes('Double Bed Room - Silver')) {
+      imageSrc = '../images/silverroom.jpeg';
+    } else if (title.includes('Double Bed Room - Gold')) {
+      imageSrc = '../images/goldroom.jpeg';
+    } else if (title.includes('Double Bed Room - Premium')) {
+      imageSrc = '../images/premiumroom.jpeg';
+    } else if (title === 'Dormitory') {
+      imageSrc = '../images/dormitory.avif';
+    }
     detailCards += `
       <div class="room-card-cart" style="margin-top: 0;">
-        <img src="${title === 'Dormitory' ? '../images/dormitory.jpg' : title === 'Double Bed Room' ? '../images/doublebed.avif' : '../images/singlebed.jpg'}" alt="${title}">
+        <img src="${imageSrc}" alt="${title}">
         <div class="room-details">
           <h4>${title}</h4>
+          <p><strong>Category:</strong> ${title}</p>
           <p>${description}</p>
-          <p><strong>Price:</strong> ₹${price}${perPerson ? ' / person' : ' / night'}</p>
+          <p><strong>Rate:</strong> ₹${price}${perPerson ? ' / person' : ' / night'}</p>
+          <p><strong>${perPerson ? 'Guests' : 'Rooms'}:</strong> ${perPerson ? guests : rooms}</p>
         </div>
         <div class="room-price">₹${cost}</div>
       </div>
@@ -261,7 +302,9 @@ function renderConfirmationDetails() {
   }
 
   addDetailCard('Single Bed Room', 'Perfect for solo riders with comfort.', prices.single, data.singleRooms, data.singleGuests);
-  addDetailCard('Double Bed Room', 'Ideal for couples and friends.', prices.double, data.doubleRooms, data.doubleGuests);
+  addDetailCard('Double Bed Room - Silver', 'Ideal for couples and friends.', prices.double, data.doubleRooms, data.doubleGuests);
+  addDetailCard('Double Bed Room - Gold', 'Premium comfort for a luxurious stay.', prices.gold, data.goldRooms, data.goldGuests);
+  addDetailCard('Double Bed Room - Premium', 'Top-tier luxury experience with best amenities.', prices.premium, data.premiumRooms, data.premiumGuests);
   addDetailCard('Dormitory', 'Best for groups (per person pricing).', prices.dorm, data.dormRooms, data.dormGuests, true);
 
   let gst = total * 0.18;
@@ -269,6 +312,8 @@ function renderConfirmationDetails() {
 
   container.innerHTML = `
     <div class="booking-summary">
+      <p><strong>Check-in:</strong> ${data.checkin}</p>
+      <p><strong>Check-out:</strong> ${data.checkout}</p>
       <p><strong>Total Nights:</strong> ${nights}</p>
       <p><strong>Rooms:</strong> ${data.totalRooms}</p>
       <p><strong>Guests:</strong> ${data.totalGuests}</p>
@@ -290,15 +335,17 @@ function renderBookingDetails() {
   let data = JSON.parse(localStorage.getItem('bookingData')) || {};
   container.innerHTML = '';
 
-  if (!data.checkin || !data.checkout || (data.totalRooms === 0 && data.totalGuests === 0 && data.dormGuests === 0 && data.singleGuests === 0 && data.doubleGuests === 0)) {
+  if (!data.checkin || !data.checkout || (data.totalRooms === 0 && data.totalGuests === 0 && data.dormGuests === 0 && data.singleGuests === 0 && data.doubleGuests === 0 && data.goldGuests === 0 && data.premiumGuests === 0)) {
     container.innerHTML = '<p>No booking found</p>';
     return;
   }
 
   let prices = {
-    single: 800,
-    double: 1500,
-    dorm: 500
+    single: 1799,
+    double: 2499,
+    gold: 4999,
+    premium: 7999,
+    dorm: 1199
   };
 
   let checkin = new Date(data.checkin);
@@ -332,9 +379,10 @@ function renderBookingDetails() {
         <img src="${image}" alt="${title}">
         <div class="room-details">
           <h4>${title}</h4>
+          <p><strong>Category:</strong> ${title}</p>
           <p>${description}</p>
           <p><strong>Dates:</strong> ${data.checkin} to ${data.checkout}</p>
-          <p><strong>Price:</strong> ₹${price}${perPerson ? ' / person' : ' / night'}</p>
+          <p><strong>Rate:</strong> ₹${price}${perPerson ? ' / person' : ' / night'}</p>
           <p><strong>Nights:</strong> ${nights}</p>
           ${perPerson ? `<p><strong>Guests:</strong> ${guests}</p>` : `<p><strong>Rooms:</strong> ${rooms}</p><p><strong>Guests:</strong> ${guests}</p>`}
         </div>
@@ -347,10 +395,16 @@ function renderBookingDetails() {
     addCard('Single Bed Room', 'Perfect for solo riders with comfort.', '../images/singlebed.jpg', prices.single, data.singleRooms, data.singleGuests);
   }
   if (data.doubleRooms > 0) {
-    addCard('Double Bed Room', 'Ideal for couples and friends.', '../images/doublebed.avif', prices.double, data.doubleRooms, data.doubleGuests);
+    addCard('Double Bed Room - Silver', 'Ideal for couples and friends.', '../images/silverroom.jpeg', prices.double, data.doubleRooms, data.doubleGuests);
+  }
+  if (data.goldRooms > 0) {
+    addCard('Double Bed Room - Gold', 'Premium comfort for a luxurious stay.', '../images/goldroom.jpeg', prices.gold, data.goldRooms, data.goldGuests);
+  }
+  if (data.premiumRooms > 0) {
+    addCard('Double Bed Room - Premium', 'Top-tier luxury experience with best amenities.', '../images/premiumroom.jpeg', prices.premium, data.premiumRooms, data.premiumGuests);
   }
   if (data.dormGuests > 0) {
-    addCard('Dormitory', 'Best for groups (per person pricing).', '../images/dormitory.jpg', prices.dorm, data.dormRooms, data.dormGuests, true);
+    addCard('Dormitory', 'Best for groups (per person pricing).', '../images/dormitory.avif', prices.dorm, data.dormRooms, data.dormGuests, true);
   }
 
   let gst = total * 0.18;
